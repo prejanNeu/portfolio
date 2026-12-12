@@ -1,5 +1,43 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Docker
+
+Build and run the production image:
+
+```bash
+docker build -t portfolio .
+docker run --rm -p 3000:3000 portfolio
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## VPS Deployment
+
+The Compose stack runs the Next.js app behind Caddy. Caddy obtains and renews HTTPS certificates automatically.
+
+1. Point the domain and `www` DNS records to the VPS IPv4 address. Allow inbound TCP ports 80 and 443, and UDP port 443 if you want HTTP/3.
+2. Install Docker Engine with the Compose plugin on the VPS and clone this repository.
+3. Create the production environment file and set the domain:
+
+	```bash
+	cp .env.example .env
+	```
+
+4. Build and start the services:
+
+	```bash
+	docker compose up -d --build
+	```
+
+5. Check service status and logs:
+
+	```bash
+	docker compose ps
+	docker compose logs -f
+	```
+
+To deploy updates after pulling the latest code, run `docker compose up -d --build`. Caddy's certificate data is stored in named Docker volumes and survives container recreation. Keep `.env` private and do not commit it.
+
 ## Getting Started
 
 First, run the development server:
